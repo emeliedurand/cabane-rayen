@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La cabane de Rayen · le chantier</title>
+<meta name="description" content="Étapes, vue éclatée, matériaux, budget et résultat final de la cabane rustique de Rayen.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 22 20 9l16 13" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M9 20v14h22V20" fill="none" stroke="currentColor" stroke-width="3"/><rect x="17" y="24" width="6" height="10" rx="1" fill="currentColor"/><rect x="28" y="6" width="4" height="9" fill="currentColor"/></svg>
+      <div>
+        <h1>La cabane de Rayen</h1>
+        <p class="sub">3 × 2 m contre le mur du jardin · béton armé et brique de 12 · toit OSB sous le mur · feu en applique</p>
+      </div>
+    </div>
+    <div class="progress" aria-live="polite">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" class="ring-bg"/><circle cx="22" cy="22" r="18" class="ring" id="ring"/></svg>
+      <div><strong id="progressTxt">0 / 17</strong><span>étapes faites</span></div>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" id="t-etapes" aria-controls="p-etapes" data-tab="etapes">Étapes</button>
+    <button role="tab" id="t-eclatee" aria-controls="p-eclatee" data-tab="eclatee">Vue éclatée</button>
+    <button role="tab" id="t-materiaux" aria-controls="p-materiaux" data-tab="materiaux">Matériaux</button>
+    <button role="tab" id="t-budget" aria-controls="p-budget" data-tab="budget">Budget</button>
+    <button role="tab" id="t-final" aria-controls="p-final" data-tab="final">Résultat final</button>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ============ ÉTAPES ============ -->
+  <section class="panel" role="tabpanel" id="p-etapes" aria-labelledby="t-etapes">
+    <div class="steps-layout">
+      <ol class="rail" id="rail" aria-label="Les 17 étapes"></ol>
+      <article class="step" id="step" aria-live="polite"></article>
+    </div>
+  </section>
+
+  <!-- ============ VUE ÉCLATÉE ============ -->
+  <section class="panel" role="tabpanel" id="p-eclatee" aria-labelledby="t-eclatee" hidden>
+    <div class="exp-layout">
+      <div class="exp-stage">
+        <div class="toolbar" role="group" aria-label="Réglages de la vue">
+          <label class="slider">
+            <span>Écarter les couches</span>
+            <input type="range" id="explode" min="0" max="100" value="100" aria-describedby="explodeVal">
+            <output id="explodeVal">100 %</output>
+          </label>
+          <div class="seg" role="radiogroup" aria-label="Point de vue">
+            <button role="radio" data-view="nw" aria-checked="true">Côté feu</button>
+            <button role="radio" data-view="ne" aria-checked="false">Côté lit</button>
+          </div>
+          <div class="seg" role="radiogroup" aria-label="Finition">
+            <button role="radio" data-fini="0" aria-checked="true">Brut</button>
+            <button role="radio" data-fini="1" aria-checked="false">Enduit</button>
+          </div>
+          <label class="check"><input type="checkbox" id="showWall" checked> Mur du jardin</label>
+        </div>
+        <figure class="iso-fig">
+          <svg id="expSvg" class="iso" role="img" aria-label="Vue éclatée de la cabane, couche par couche"></svg>
+          <figcaption>Dessin à l'échelle, tiré des cotes du dossier. Survole ou touche une couche pour la détailler.</figcaption>
+        </figure>
+      </div>
+      <aside class="exp-side">
+        <ol class="legend" id="legend"></ol>
+        <div class="layer-card" id="layerCard"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ MATÉRIAUX ============ -->
+  <section class="panel" role="tabpanel" id="p-materiaux" aria-labelledby="t-materiaux" hidden>
+    <div class="mat-head">
+      <figure class="mat-photo ph"><img src="images/materiaux.jpg" alt="Les matériaux de la cabane rangés sur le sable : briques, ciment, fer, OSB, membrane alu, chapeau inox" loading="lazy"><figcaption>Illustration générée par ChatGPT. Les quantités du tableau font foi.</figcaption></figure>
+      <div class="mat-intro">
+        <h2>Tout ce qu'il faut acheter</h2>
+        <p>Quantités calculées sur le plan, avec environ 10 % de marge. Coche au fur et à mesure : c'est gardé sur cet appareil.</p>
+        <div class="mat-stats" id="matStats"></div>
+        <div class="seg filter" role="radiogroup" aria-label="Filtrer la liste">
+          <button role="radio" data-f="all" aria-checked="true">Tout</button>
+          <button role="radio" data-f="todo" aria-checked="false">À acheter</button>
+          <button role="radio" data-f="done" aria-checked="false">Acheté</button>
+        </div>
+      </div>
+    </div>
+    <div id="matList"></div>
+    <section class="dosage">
+      <h2>Les dosages, pour 1 m³ de béton fini</h2>
+      <div class="dose-visual" aria-label="Repère à la bétonnière : 1 sac de ciment, 1 brouette de sable, 2 brouettes de gravier">
+        <div class="dose"><span class="dose-ico sac" aria-hidden="true"></span><b>1 sac</b><small>de ciment 50 kg</small></div>
+        <span class="plus" aria-hidden="true">+</span>
+        <div class="dose"><span class="dose-ico brouette sable" aria-hidden="true"></span><b>1 brouette</b><small>de sable (60 L, rase)</small></div>
+        <span class="plus" aria-hidden="true">+</span>
+        <div class="dose"><span class="dose-ico brouette gravier" aria-hidden="true"></span><span class="dose-ico brouette gravier" aria-hidden="true"></span><b>2 brouettes</b><small>de gravier</small></div>
+        <span class="plus" aria-hidden="true">=</span>
+        <div class="dose res"><b>≈ 0,14 m³</b><small>de béton à 350 kg</small></div>
+      </div>
+      <div class="table-wrap"><table class="dose-table" id="doseTable"></table></div>
+    </section>
+  </section>
+
+  <!-- ============ BUDGET ============ -->
+  <section class="panel" role="tabpanel" id="p-budget" aria-labelledby="t-budget" hidden>
+    <div class="budget-layout">
+      <div class="budget-main">
+        <h2>Le budget</h2>
+        <p class="lede">Seuls les prix déjà relevés sont chiffrés (2025-2026, indicatifs). Le reste attend tes devis : remplis-les ici, le total se met à jour et reste gardé sur cet appareil.</p>
+        <div class="total-card">
+          <div class="total-line"><span>Total actuel</span><strong id="totalAll">1 200 DT</strong></div>
+          <div class="stack" id="stack" role="img"></div>
+          <ul class="stack-key" id="stackKey"></ul>
+          <p class="hint" id="totalHint"></p>
+        </div>
+        <h3>Déjà chiffré</h3>
+        <div class="table-wrap"><table class="btable" id="known"></table></div>
+        <h3>À chiffrer avec tes devis</h3>
+        <p class="hint">Le moins cher des deux devis est retenu, sauf si tu écris un autre montant dans « Retenu ».</p>
+        <div class="table-wrap"><table class="btable quotes" id="quotes"></table></div>
+        <button class="btn ghost" id="resetBudget" type="button">Effacer mes devis</button>
+      </div>
+      <aside class="budget-side">
+        <h3>Pour dépenser moins</h3>
+        <ul class="tips">
+          <li><b>Récupérer</b> : pierres, vieilles poutres pour le manteau, carreaux pour la table, cailloux pour le hérisson, planches de coffrage.</li>
+          <li>Acheter le <b>ciment au fur et à mesure</b> : il durcit s'il prend l'humidité.</li>
+          <li>Grouper porte, fenêtre, table basse, plateau du lit <b>et</b> charpente chez <b>le même menuisier</b> pour négocier un prix global.</li>
+          <li>La <b>cheminée peut se faire plus tard</b> : la dépense est étalée, le menuisier laisse le débord ouest en attente.</li>
+        </ul>
+        <h3>Délai réaliste</h3>
+        <p><b>35 à 45 jours de travail</b> plus les séchages : environ 2 mois à plein temps, ou 3 à 5 mois de week-ends.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ RÉSULTAT FINAL ============ -->
+  <section class="panel" role="tabpanel" id="p-final" aria-labelledby="t-final" hidden>
+    <figure class="hero ph">
+      <img src="images/hero-exterieur.jpg" alt="La cabane terminée en fin d'après-midi : enduit blanc cassé, toit argenté à deux pentes, porte en bois, cheminée en pierre à droite, sous le haut du mur du jardin" data-zoom>
+      <figcaption><span>La cabane terminée.</span> Illustration d'ambiance générée par ChatGPT : les cotes du dossier font foi.</figcaption>
+    </figure>
+
+    <div class="final-grid">
+      <section class="final-3d">
+        <div class="final-head">
+          <h2>La cabane en volume</h2>
+          <div class="seg" role="radiogroup" aria-label="Point de vue">
+            <button role="radio" data-fview="nw" aria-checked="true">Côté feu</button>
+            <button role="radio" data-fview="ne" aria-checked="false">Côté lit</button>
+          </div>
+        </div>
+        <svg id="finalSvg" class="iso" role="img" aria-label="La cabane terminée, en perspective"></svg>
+      </section>
+      <section class="final-under">
+        <h2>Tout reste sous le mur</h2>
+        <p>Le toit et la cheminée ne dépassent jamais le haut du mur du jardin : les voisins ne voient rien.</p>
+        <svg id="heights" class="heights" viewBox="0 0 420 340" role="img" aria-label="Hauteurs : mur du jardin 2,80 m, chapeau de la cheminée 2,70 m au maximum, faîtage 2,62 m, chaînage 2,06 m, dalle 0,10 m"></svg>
+      </section>
+    </div>
+
+    <section class="gallery">
+      <h2>À quoi elle ressemble</h2>
+      <div class="gal">
+        <figure class="ph g-wide"><img src="images/soir-exterieur.jpg" alt="La cabane le soir, porte entrouverte et lumière chaude" loading="lazy" data-zoom><figcaption>Le soir, avec la lanterne et le ruban LED.</figcaption></figure>
+        <figure class="ph"><img src="images/interieur.jpg" alt="L'intérieur : banc-lit, table basse, feu dans l'entourage de pierre, plafond en canisse" loading="lazy" data-zoom><figcaption>Dedans : le lit à l'est, le feu à l'ouest.</figcaption></figure>
+        <figure class="ph"><img src="images/detail-cheminee-interieur.jpg" alt="Le feu vu de l'intérieur : foyer en réfractaire, entourage en pierre, poutre de manteau" loading="lazy" data-zoom><figcaption>Le foyer 50 × 40 et l'âtre en pierre.</figcaption></figure>
+        <figure class="ph"><img src="images/detail-cheminee-exterieur.jpg" alt="La cheminée en applique vue de dehors, chapeau inox sous le haut du mur" loading="lazy" data-zoom><figcaption>Le caisson en pierre et la souche courte.</figcaption></figure>
+      </div>
+      <p class="hint">Toutes les photos sont des illustrations d'ambiance générées par ChatGPT. En cas de doute, les cotes et les plans font foi.</p>
+    </section>
+
+    <div class="final-grid two">
+      <section>
+        <h2>Les chiffres clés</h2>
+        <dl class="facts">
+          <div><dt>Emprise</dt><dd>3,00 × 2,00 m (3,60 m avec la cheminée)</dd></div>
+          <div><dt>Intérieur</dt><dd>2,60 × 1,80 m, ≈ 4,7 m² libres</dd></div>
+          <div><dt>Murs</dt><dd>Brique de 12, 20 cm, 4 poteaux BA</dd></div>
+          <div><dt>Toit</dt><dd>2 pentes à 15°, OSB + membrane alu</dd></div>
+          <div><dt>Porte</dt><dd>80 × 175, s'ouvre vers l'extérieur</dd></div>
+          <div><dt>Fenêtre</dt><dd>46 × 30, au-dessus du lit</dd></div>
+          <div><dt>Feu</dt><dd>Foyer 50 × 40 × 40, sole à 0,30</dd></div>
+          <div><dt>Lumière</dt><dd>12 V, panneau 100 W sur la maison</dd></div>
+        </dl>
+        <p><a class="btn" href="plans/plans-cabane.html">Ouvrir les plans cotés</a></p>
+      </section>
+      <section class="rules">
+        <h2>Les règles de la cabane</h2>
+        <ol id="rules"></ol>
+      </section>
+    </div>
+  </section>
+</main>
+
+<dialog id="zoom" aria-label="Image agrandie">
+  <button class="close" type="button" aria-label="Fermer">×</button>
+  <img alt="">
+</dialog>
+
+<script src="data.js"></script>
+<script src="iso.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
